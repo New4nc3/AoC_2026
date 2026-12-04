@@ -3,6 +3,7 @@
     class Program
     {
         private static readonly string INPUT_FORMATTED = "../Inputs/day{0}.txt";
+        private static readonly string TEST_FORMATTED = "../Inputs/test{0}.txt";
 
         public static void Main(string[] args)
         {
@@ -11,6 +12,7 @@
             var puzzles = new List<SolutionBase>
             {
                 new Day1(),
+                new Day2(),
             };
 
             var count = puzzles.Count;
