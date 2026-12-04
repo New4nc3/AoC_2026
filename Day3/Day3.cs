@@ -11,15 +11,9 @@ namespace AoC_2026
             var cols = Line.Length;
 
             for (var i = 0; i < rows - 1; ++i)
-            {
                 for (var j = 0; j < cols - 1; ++j)
-                {
                     if (Lines[i][j] == WALL)
-                    {
                         totalSquares += CheckForSquares(i, j);
-                    }
-                }
-            }
 
             Console.WriteLine($"Part 1. Map contains {totalSquares} squares");
 
@@ -29,12 +23,10 @@ namespace AoC_2026
                 var iterationsCount = Math.Min(rows - rowIdx - 1, cols - colIdx - 1);
 
                 for (var i = 1; i <= iterationsCount; ++i)
-                {
                     if (Lines[rowIdx][colIdx + i] == WALL 
                         && Lines[rowIdx + i][colIdx] == WALL
                         && Lines[rowIdx + i][colIdx + i] == WALL)
-                        ++squares;
-                }
+                            ++squares;
 
                 return squares;
             }
