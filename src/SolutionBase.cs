@@ -2,7 +2,7 @@ namespace AoC_2026
 {
     public abstract class SolutionBase
     {
-        protected string? Line => Lines.FirstOrDefault();
+        protected string Line => Lines.FirstOrDefault() ?? string.Empty;
         protected string[] Lines { get; private set; } = Array.Empty<string>();
 
         public void Init(string filename)
