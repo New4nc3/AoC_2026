@@ -49,22 +49,16 @@ namespace AoC_2026
             {
                 var current = program[i];
                 var currentIndex = Waypoints[current];
+                var diff = carretPosition - currentIndex;
 
                 if (carretPosition < currentIndex)
-                {
                     totalDistance += currentIndex - carretPosition;
-                    carretPosition = currentIndex;
-                }
                 else if (carretPosition == currentIndex)
-                {
                     totalDistance += waypointsCount;
-                }
                 else
-                {
-                    var diff = carretPosition - currentIndex;
-                    carretPosition -= diff;
                     totalDistance += waypointsCount - diff;
-                }
+
+                carretPosition = currentIndex;
             }
 
             return totalDistance;
