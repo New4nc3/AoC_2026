@@ -2,24 +2,18 @@ namespace AoC_2026
 {
     public class Day1 : SolutionBase
     {
-        private static readonly Dictionary<int, int> Ids = new Dictionary<int, int>();
+        private static Dictionary<int, int> Ids = new Dictionary<int, int>();
+
+        protected override void ParseLines()
+        {
+            Ids = Lines
+                .Select(x => Convert.ToInt32(x))
+                .GroupBy(x => x)
+                .ToDictionary(x => x.Key, x => x.Count());
+        }
 
         public override void Part1()
         {
-            using (StreamReader sr1 = new StreamReader(Filename))
-            {
-                string line;
-                while ((line = sr1.ReadLine()) != null)
-                {
-                    var value = Convert.ToInt32(line);
-
-                    if (Ids.ContainsKey(value))
-                        ++Ids[value];
-                    else
-                        Ids[value] = 1;
-                }
-            }
-
             var top3 = Ids.OrderByDescending(x => x.Value)
                 .Take(3)
                 .Select(x => x.Key);
@@ -40,9 +34,9 @@ namespace AoC_2026
             Console.WriteLine($"Part 2. Multiplying of 3 least common ids is {result}");
         }
 
-        private static int Multiply(IEnumerable<int> ints)
+        private static long Multiply(IEnumerable<int> ints)
         {
-            var result = 1;
+            long result = 1;
             foreach (var id in ints)
                 result *= id;
 

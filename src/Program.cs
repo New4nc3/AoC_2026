@@ -6,20 +6,24 @@
 
         public static void Main(string[] args)
         {
-            Console.WriteLine("Hello from Advent of Code");
+            Console.Title = "Advent of Code 2026";
 
             var puzzles = new List<SolutionBase>
             {
                 new Day1(),
             };
 
-            for (var i = 0; i < puzzles.Count; ++i)
-                puzzles[i].Init(string.Format(INPUT_FORMATTED, i + 1));
-
-            foreach (var day in puzzles)
+            var count = puzzles.Count;
+            for (var i = 0; i < count; ++i)
             {
-                day.Part1();
-                day.Part2();
+                Console.WriteLine($"Day {i + 1}");
+                var current = puzzles[i];
+
+                current.Init(string.Format(INPUT_FORMATTED, i + 1));
+                current.Part1();
+                current.Part2();
+
+                Console.WriteLine();
             }
         }
     }
