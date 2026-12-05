@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Numerics;
 
 namespace AoC_2026
@@ -62,19 +63,24 @@ namespace AoC_2026
 
             bool IsSquareWithDiagonals(Point a, Point d)
             {
-                var ad = a.VectorTo(d);
+                var ad = new Vector2(d.X - a.X, d.Y - a.Y);
                 var halfAD = ad / 2;
 
-                var rightVector = new Point(-halfAD.Y, halfAD.X);
-                var leftVector = new Point(halfAD.Y, -halfAD.X);
+                var rightVector = new Vector2(-halfAD.Y, halfAD.X);
+                var leftVector = new Vector2(halfAD.Y, -halfAD.X);
 
-                var middle = a + halfAD;
-                var b = middle + rightVector;
+                var middle = new Vector2(a.X + halfAD.X, a.Y + halfAD.Y);
 
+                var bVector = middle + rightVector;
+                if (bVector.X % 1 != 0 || bVector.Y % 1 != 0)
+                    return false;
+
+                var b = new Point((int)bVector.X, (int)bVector.Y);
                 if (!IsValidCorner(b) || Lines[b.X][b.Y] != WALL)
                     return false;
-                
-                var c = middle + leftVector;
+
+                var cVector = middle + leftVector;
+                var c = new Point((int)cVector.X, (int)cVector.Y);
                 if (!IsValidCorner(c) || Lines[c.X][c.Y] != WALL)
                     return false;
 
