@@ -19,7 +19,7 @@
             };
 
             var testRun = args?.Contains(TEST_FLAG) ?? false;
-            // testRun = true;
+            testRun = true;
             var input = testRun ? TEST_FORMATTED : INPUT_FORMATTED;
             var count = puzzles.Count;
 
